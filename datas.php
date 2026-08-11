@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 $produits =[
     ["nom"=>"Clavier Logitech","prix"=>4500,"categorie"=>"Informatique"],
@@ -6,5 +7,10 @@ $produits =[
     ["nom"=>"Stylo Bic","prix"=>500,"categorie"=>"Fournitures"],
 
 ];
+if (!isset($_SESSION["produits"])) {
+    $_SESSION["produits"]=$produits;
+}
+
+
 
 ?>

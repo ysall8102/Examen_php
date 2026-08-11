@@ -1,15 +1,18 @@
 <?php require_once'datas.php' ?> 
   <?php 
-    if (isset($_POST['ajouter'])) {
-       
-    $nouvelproduit= [
-        "nom" => $_POST['nom'],
-        "prix" => $_POST['prix'],
-        "categorie" => $_POST['categorie'],
+   if (isset($_POST['ajouter'])) {
+    $nouvelproduit = [
+        "nom"       => $_POST['nom'],
+        "prix"      => $_POST['prix'],
+        "categorie" => $_POST['categorie']
+    ];
 
-       ];
-       $produits [] = $nouvelproduit ;
-    }
+    
+    $_SESSION['produits'][] = $nouvelproduit;
+
+    header("Location: index.php");
+    exit();
+}
     ?>
 
 <!DOCTYPE html>
@@ -33,7 +36,7 @@
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($produits as $produit): ?>
+            <?php foreach ($_SESSION["produits"] as $produit): ?>
                 <tr>
                     <td> <?=$produit['nom'] ?> </td>
                     <td> <?=$produit['prix'] ?> </td>
